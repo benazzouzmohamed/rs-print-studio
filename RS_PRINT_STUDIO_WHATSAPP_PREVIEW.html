@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>R.S PRINT STUDIO | طلبات الطباعة والتصميم</title>
+<style>
+:root{--navy:#071a35;--blue:#126bd0;--cyan:#54c7ff;--ink:#17283d;--muted:#64748b;--line:#dce5ef;--bg:#f3f7fc;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#06152b,#0b3670 65%,#0878c9);color:#fff;padding:22px 16px 25px}
+.wrap{max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:54px;height:54px;border:2px solid #7bcaff;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 0 18px #1688e755}.brand h1{margin:0;font-size:20px;letter-spacing:.4px}.brand small{color:#c7e7ff}.hero{padding:23px 0 4px}.hero h2{font-size:26px;margin:0 0 8px}.hero p{color:#d8eaff;line-height:1.8;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:17px auto 0}.tab{border:1px solid #ffffff45;background:#ffffff12;color:#fff;padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:bold}.tab.active{background:#fff;color:#0b3670}
+main{max-width:1000px;margin:22px auto;padding:0 14px 40px}.panel{display:none}.panel.active{display:block}.muted{color:var(--muted);line-height:1.8}.section{font-size:21px;margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.card,.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px #19365b0a}.ico{width:42px;height:42px;border-radius:12px;background:#e8f3ff;color:#0869c9;display:grid;place-items:center;font-size:22px}.card h3{margin:10px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field label{font-size:13px;font-weight:bold}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8e6;border-radius:10px;padding:11px;font:inherit;background:#fff;color:var(--ink)}.field textarea{min-height:82px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#0874db,#0753a6);border:0;color:#fff;padding:12px 17px;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none}.btn.whatsapp{background:var(--green)}.btn.messenger{background:#0866ff}.btn.alt{background:#eaf3fc;color:#0753a6}.btn.danger{background:#fff0f0;color:#a32626}
+.notice{padding:12px 14px;border-radius:11px;background:#eaf6ff;color:#07539a;line-height:1.7;font-size:13px;margin:12px 0}.success{background:#e9f9ef;color:#176536}.warn{background:#fff8e6;color:#805600}
+.order{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}.order small{color:var(--muted);line-height:1.9}.empty{padding:22px;text-align:center;color:var(--muted);background:#f7faff;border-radius:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.split{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:#7b8ba0;padding:18px;font-size:12px}
+@media(max-width:540px){.hero h2{font-size:22px}.tab{flex:1}.brand h1{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="mark">R.S</div><div><h1>R.S PRINT STUDIO</h1><small>PRINT • DESIGN • KIDS STORIES</small></div></div>
+<div class="hero"><h2>أفكارك نطبعوها بإتقان</h2><p>اختار الخدمة، ابعث تفاصيل طلبك، ونرجعولك لتأكيد السعر ومدة الإنجاز.</p></div>
+<nav><button class="tab active" data-tab="customer">فضاء الزبائن</button><button class="tab" data-tab="admin">إعدادات الاستوديو</button></nav>
+</div></header>
+<main>
+<section id="customer" class="panel active">
+<h2 class="section">خدماتنا</h2>
+<p class="muted">خدمات الطباعة والتصميم وكتب الأطفال. اضغط على الخدمة وعمّر طلبك.</p>
+<div id="serviceCards" class="cards"></div>
+<div class="box" style="margin-top:17px">
+<h2 class="section">أرسل طلبك</h2>
+<div class="notice">بعد الضغط على زر واتساب، يفتح تطبيق واتساب برسالة جاهزة فيها تفاصيل طلبك. راجعها واضغط «إرسال» باش توصلنا.</div>
+<form id="orderForm">
+<div class="grid">
+<div class="field"><label for="name">الاسم الكامل *</label><input id="name" required placeholder="اسمك"></div>
+<div class="field"><label for="phone">رقم هاتفك *</label><input id="phone" required type="tel" placeholder="05 / 06 / 07"></div>
+<div class="field"><label for="service">الخدمة المطلوبة *</label><select id="service" required><option value="">اختار الخدمة</option></select></div>
+<div class="field"><label for="qty">الكمية *</label><input id="qty" type="number" min="1" value="1" required></div>
+</div>
+<div class="field"><label for="details">تفاصيل الطلب</label><textarea id="details" placeholder="مثلاً: قصة أطفال A4، 20 صفحة، ملونة..."></textarea></div>
+<div class="field"><label for="files">الملفات أو الصور (اختياري)</label><input id="files" type="file" multiple accept="image/*,.pdf,.doc,.docx"><span class="hint">واتساب لا يرفق الملفات تلقائياً من النموذج؛ بعد فتح المحادثة أرفق الملفات يدوياً داخل واتساب.</span></div>
+<div class="row"><button class="btn whatsapp" type="submit">إرسال الطلب عبر WhatsApp</button><a class="btn messenger" id="messengerBtn" href="#" target="_blank" rel="noopener">مراسلتنا عبر Messenger</a></div>
+<div id="feedback" aria-live="polite"></div>
+</form></div>
+</section>
+<section id="admin" class="panel">
+<h2 class="section">إعدادات التواصل والخدمات</h2>
+<p class="muted">هذه إعدادات محلية للمعاينة على هذا الجهاز. قبل نشر الموقع، نضع رقم واتساب ورابط صفحتك داخل إعدادات النسخة المنشورة حتى يراهما جميع الزبائن.</p>
+<div class="box">
+<h3>بيانات التواصل</h3>
+<div class="field"><label for="wa">رقم WhatsApp التجاري مع رمز الدولة</label><input id="wa" placeholder="مثال: 2135XXXXXXXX (بدون + أو مسافات)"></div>
+<div class="field"><label for="messenger">رابط صفحة Facebook أو Messenger</label><input id="messenger" placeholder="https://m.me/اسم_الصفحة"></div>
+<button class="btn" id="saveSettings">حفظ الإعدادات على هذا الجهاز</button><div id="settingsFeedback"></div>
+</div>
+<div class="box" style="margin-top:14px">
+<h3>إدارة الخدمات</h3>
+<div class="grid"><div class="field"><label>اسم خدمة جديدة</label><input id="newName" placeholder="مثلاً: طباعة قصص الأطفال"></div><div class="field"><label>وصف مختصر</label><input id="newDesc" placeholder="وصف الخدمة"></div></div>
+<button class="btn" id="addService">إضافة الخدمة</button><div id="serviceManage"></div>
+</div>
+<div class="notice warn">تنبيه: هذه النسخة ما زالت محلية. إعداداتك لا تنتقل تلقائياً إلى أجهزة الزبائن، ولا توجد قاعدة بيانات أو لوحة مدير محمية بعد. كما أن واتساب يتطلب أن يضغط الزبون «إرسال» بنفسه، وإرفاق الملفات يتم يدوياً في المحادثة.</div>
+</section>
+</main><footer>R.S PRINT STUDIO · PRINT • DESIGN • KIDS STORIES</footer>
+<script>
+const defaults=[
+{name:'كتب وقصص الأطفال',desc:'قصص، كتب تلوين، حروف وأرقام ودفاتر أنشطة.',icon:'📚'},
+{name:'الطباعة الرقمية',desc:'طباعة الوثائق والملفات حسب المقاس والكمية.',icon:'🖨️'},
+{name:'بطاقات الأعمال',desc:'تصميم وطباعة بطاقات مهنية.',icon:'💳'},
+{name:'التصميم الغرافيكي',desc:'تصاميم إعلانية وهوية بصرية.',icon:'🎨'},
+{name:'الكتيبات والمجلات',desc:'إعداد وطباعة كتيبات ومنشورات.',icon:'📖'},
+{name:'مطبوعات إشهارية',desc:'مواد مطبوعة للتعريف بنشاطك.',icon:'🎁'}];
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const services=()=>read('rs_final_services',defaults);
+const settings=()=>read('rs_final_settings',{wa:'213549749775',messenger:''});
+function drawServices(){
+let a=services();
+document.querySelector('#serviceCards').innerHTML=a.map(x=>`<article class="card"><div class="ico">${esc(x.icon||'✦')}</div><h3>${esc(x.name)}</h3><p>${esc(x.desc||'')}</p></article>`).join('');
+document.querySelector('#service').innerHTML='<option value="">اختار الخدمة</option>'+a.map(x=>`<option>${esc(x.name)}</option>`).join('');
+document.querySelector('#serviceManage').innerHTML=a.map((x,i)=>`<div class="order split"><span><b>${esc(x.name)}</b><br><small>${esc(x.desc||'')}</small></span><button class="btn danger" data-del="${i}">حذف</button></div>`).join('');
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let v=services();v.splice(+b.dataset.del,1);write('rs_final_services',v);drawServices()});
+}
+function loadSettings(){let s=settings();document.querySelector('#wa').value=s.wa;document.querySelector('#messenger').value=s.messenger;document.querySelector('#messengerBtn').href=s.messenger||'#';}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+document.querySelector('#saveSettings').onclick=()=>{let s={wa:document.querySelector('#wa').value.replace(/\D/g,''),messenger:document.querySelector('#messenger').value.trim()};write('rs_final_settings',s);loadSettings();document.querySelector('#settingsFeedback').className='notice success';document.querySelector('#settingsFeedback').textContent='تحفظت الإعدادات على هذا الجهاز.';};
+document.querySelector('#addService').onclick=()=>{let n=document.querySelector('#newName').value.trim(),d=document.querySelector('#newDesc').value.trim();if(!n)return alert('اكتب اسم الخدمة');let a=services();a.push({name:n,desc:d,icon:'✦'});write('rs_final_services',a);document.querySelector('#newName').value='';document.querySelector('#newDesc').value='';drawServices();};
+document.querySelector('#orderForm').onsubmit=e=>{
+e.preventDefault();let s=settings();if(!s.wa){alert('رقم واتساب الاستوديو غير مضبوط بعد. أدخل الرقم في إعدادات الاستوديو أولاً.');return;}
+let f=[...document.querySelector('#files').files].map(x=>x.name);
+let msg=`طلب جديد — R.S PRINT STUDIO%0Aالاسم: ${encodeURIComponent(document.querySelector('#name').value)}%0Aهاتف الزبون: ${encodeURIComponent(document.querySelector('#phone').value)}%0Aالخدمة: ${encodeURIComponent(document.querySelector('#service').value)}%0Aالكمية: ${encodeURIComponent(document.querySelector('#qty').value)}%0Aالتفاصيل: ${encodeURIComponent(document.querySelector('#details').value||'—')}%0Aالملفات المختارة: ${encodeURIComponent(f.join('، ')||'لا توجد')}`;
+window.open(`https://wa.me/${s.wa}?text=${msg}`,'_blank');
+document.querySelector('#feedback').className='notice success';document.querySelector('#feedback').textContent='فتحنا واتساب برسالة جاهزة. أرفق الملفات يدوياً إن وجدت، ثم اضغط إرسال داخل واتساب.';
+};
+drawServices();loadSettings();
+</script></body></html>

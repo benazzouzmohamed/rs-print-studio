@@ -61,8 +61,7 @@ document.getElementById('orderForm').addEventListener('submit', async function (
   const quantity = Number(value('qty')) || 1;
   const details = value('details');
 
-  // فتح نافذة واتساب مباشرة حتى لا يمنعها المتصفح بعد انتظار الحفظ.
-  const waWindow = window.open('about:blank', '_blank');
+  // التحويل في نفس الصفحة لتفادي حظر النوافذ المنبثقة على الهواتف.
   const submitButton = this.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = 'جارٍ حفظ الطلب...';
@@ -76,7 +75,6 @@ document.getElementById('orderForm').addEventListener('submit', async function (
       .from('order-files')
       .upload(filePath, file, { upsert: false, contentType: file.type || 'application/octet-stream' });
     if (uploadError) {
-      if (waWindow) waWindow.close();
       console.error('Storage upload error:', uploadError);
       alert('تعذّر رفع أحد الملفات. تأكد أنك نفذت إعداد التخزين في Supabase ثم حاول مجدداً.');
       submitButton.disabled = false;
@@ -97,7 +95,6 @@ document.getElementById('orderForm').addEventListener('submit', async function (
   }]);
 
   if (error) {
-    if (waWindow) waWindow.close();
     console.error('Supabase insert error:', error);
     alert('تم رفع الملفات لكن تعذّر حفظ بيانات الطلب. حاول مرة أخرى أو راجع Supabase.');
     submitButton.disabled = false;
@@ -108,12 +105,7 @@ document.getElementById('orderForm').addEventListener('submit', async function (
   const message = `طلب جديد — R.S PRINT STUDIO\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${service}\nالكمية: ${quantity}\nالتفاصيل: ${details || 'لا توجد'}\nالملفات المرفوعة: ${fileNames || 'لا توجد'}\n\nتم تسجيل الطلب ورفع الملفات إلى التخزين الخاص. أرجو تأكيد السعر ومدة الإنجاز.`;
   const whatsappUrl = 'https://wa.me/' + STUDIO_WHATSAPP + '?text=' + encodeURIComponent(message);
   alert('تم حفظ الطلب ورفع الملفات بنجاح! سنفتح واتساب لإرسال التفاصيل.');
-  if (waWindow) {
-    waWindow.location.href = whatsappUrl;
-  } else {
-    window.location.href = whatsappUrl;
-  }
-  submitButton.disabled = false;
-  submitButton.textContent = 'إرسال الطلب عبر WhatsApp ↗';
+  // افتح واتساب في نفس التبويب؛ هذا أكثر توافقاً مع متصفحات الهواتف.
+  window.location.assign(whatsappUrl);
 });
 </script></body></html>

@@ -33,40 +33,35 @@
 <script>
 const STUDIO_WHATSAPP = '213549749775';
 document.getElementById('year').textContent = new Date().getFullYear();
-
 // إعداد الاتصال بقاعدة بيانات Supabase باستعمال المفتاح العام Publishable فقط.
-const supabaseClient = window.supabase.createClient(
-  'https://uswbzdpogfsfhohkqjhu.supabase.co',
-  'sb_publishable_U1yjYrnVcSmd27D5Z-04Zw_9W0G3ykF'
+const supabaseClient = window.supabase.createCLient(
+'https://uswbzdpogfsfhohkqjhu.supabase.co',
+'sb_publishable_U1yjYrnVcSmd27D5Z-O4Zw_9W0G3ykF'
 );
-
 document.getElementById('orderForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
-
-  const value = id => document.getElementById(id).value.trim();
-  const files = [...document.getElementById('files').files];
-  const fileNames = files.map(file => file.name).join('، ');
-  const maxFileSize = 10 * 1024 * 1024;
-  if (files.some(file => file.size > maxFileSize)) {
-    alert('حجم كل ملف لازم يكون أقل من 10 ميغابايت.');
-    return;
-  }
-  if (files.length > 5) {
-    alert('تقدر ترفق حتى 5 ملفات في الطلب الواحد.');
-    return;
+e.preventDefault();
+const value = id => document.getElementById(id).value.trim();
+const files = [...document.getElementById('files').files];
+const fileNames = files.map(file => file.name).join('، ');
+const maxFileSize = 10 * 1024 * 1024;
+if (files.some(file => file.size > maxFileSize)) {
+alert('حجم كل ملف لازم يكون أقل من 10 ميغابايت.');
+return;
+}
+if (files.length > 5) {
+alert('تقدر ترفق حتى 5 ملفات في الطلب الواحد.');
+return;
   }
   const name = value('name');
   const phone = value('phone');
   const service = value('service');
   const quantity = Number(value('qty')) || 1;
   const details = value('details');
-
-  // التحويل في نفس الصفحة لتفادي حظر النوافذ المنبثقة على الهواتف.
+// التحويل في نفس الصفحة لتفادي حظر النوافذ المنبثقة على الهواتف.
   const submitButton = this.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = 'جارٍ حفظ الطلب...';
-
-  // رفع الملفات الفعلية إلى الحاوية الخاصة order-files قبل تسجيل الطلب.
+// رفع الملفات الفعلية إلى الحاوية الخاصة order-files قبل تسجيل الطلب.
   const uploadedPaths = [];
   for (const file of files) {
     const safeName = file.name.normalize('NFKC').replace(/[^\p{L}\p{N}._-]/gu, '_').slice(-100) || 'file';
@@ -83,8 +78,7 @@ document.getElementById('orderForm').addEventListener('submit', async function (
     }
     uploadedPaths.push(filePath);
   }
-
-  const storedDetails = details + (files.length ? '\nأسماء الملفات: ' + fileNames + '\nمسارات الملفات في التخزين: ' + uploadedPaths.join(' | ') : '');
+const storedDetails = details + (files.length ? '\nأسماء الملفات: ' + fileNames + '\nمسارات الملفات في التخزين: ' + uploadedPaths.join(' | ') : '');
   const { error } = await supabaseClient.from('orders').insert([{
     customer_name: name,
     phone: phone,
@@ -93,16 +87,14 @@ document.getElementById('orderForm').addEventListener('submit', async function (
     details: storedDetails,
     status: 'new'
   }]);
-
-  if (error) {
+if (error) {
     console.error('Supabase insert error:', error);
     alert('تم رفع الملفات لكن تعذّر حفظ بيانات الطلب. حاول مرة أخرى أو راجع Supabase.');
     submitButton.disabled = false;
     submitButton.textContent = 'إرسال الطلب عبر WhatsApp ↗';
     return;
   }
-
-  const message = `طلب جديد — R.S PRINT STUDIO\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${service}\nالكمية: ${quantity}\nالتفاصيل: ${details || 'لا توجد'}\nالملفات المرفوعة: ${fileNames || 'لا توجد'}\n\nتم تسجيل الطلب ورفع الملفات إلى التخزين الخاص. أرجو تأكيد السعر ومدة الإنجاز.`;
+const message = `طلب جديد — R.S PRINT STUDIO\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${service}\nالكمية: ${quantity}\nالتفاصيل: ${details || 'لا توجد'}\nالملفات المرفوعة: ${fileNames || 'لا توجد'}\n\nتم تسجيل الطلب ورفع الملفات إلى التخزين الخاص. أرجو تأكيد السعر ومدة الإنجاز.`;
   const whatsappUrl = 'https://wa.me/' + STUDIO_WHATSAPP + '?text=' + encodeURIComponent(message);
   alert('تم حفظ الطلب ورفع الملفات بنجاح! سنفتح واتساب لإرسال التفاصيل.');
   // افتح واتساب في نفس التبويب؛ هذا أكثر توافقاً مع متصفحات الهواتف.
